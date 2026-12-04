@@ -6,12 +6,12 @@ Code accompanying the **ivtFOODIE** (*in vitro* FOOtprinting with DeamInasE) and
 
 | Workflow | Purpose | Environment |
 | --- | --- | --- |
-| [1. Mapping](1-ivtFOODIE-mapping-pipeline/) | Process ivtFOODIE sequencing reads, deduplicate, and generate single-C conversion ratios. | `envs/bismark.yaml` |
-| [2. Kd fitting](2-ivtFOODIE-fit-Kd-pipeline/) | Fit quantitative transcription factor binding affinities ($K_d$) from titration conversion ratios. | `requirements.txt` |
-| [3. HT-SELEX](3-ivtFOODIE-HT-SELEX-pipeline/) | Analyze HT-SELEX reads and discover TF binding motifs. | `environment.yml` |
-| [4. Seq2Kd motif enrichment](4-ivtFOODIE-Seq2Kd-motif-enrichment/) | Predict TF binding on 200,000 GRCh38 cCRE windows and run STREME motif discovery. | `requirements.txt` |
-| [5. Seq2Kd–eQTL](5-ivtFOODIE-Seq2Kd-eQTL/) | Relate predicted $\Delta \mathrm{p}K_d$ to GTEx v10 fine-mapped eQTL effects and TF overexpression data. | `requirements.txt` |
-| [6. Seq2Kd–ClinVar](6-ivtFOODIE-Seq2Kd-ClinVar/) | Evaluate Seq2Kd coding and promoter variant predictions on ClinVar pathogenic vs. benign SNVs, alongside JASPAR, ProBound, ESM-2, and AlphaMissense. | `pipeline/requirements.lock.txt` |
+| [1. Mapping](1-ivtFOODIE-mapping-pipeline/) | Process ivtFOODIE sequencing reads, deduplicate, and generate single-C conversion ratios. | `environment.yml` (Conda) |
+| [2. Kd fitting](2-ivtFOODIE-fit-Kd-pipeline/) | Fit quantitative transcription factor binding affinities ($K_d$) from titration conversion ratios. | `requirements.txt` (pip) |
+| [3. HT-SELEX](3-ivtFOODIE-HT-SELEX-pipeline/) | Analyze HT-SELEX reads and discover TF binding motifs. | `environment.yml` (Conda) |
+| [4. Seq2Kd motif enrichment](4-ivtFOODIE-Seq2Kd-motif-enrichment/) | Predict TF binding on 200,000 GRCh38 cCRE windows and run STREME motif discovery. | `requirements.txt` (pip) |
+| [5. Seq2Kd–eQTL](5-ivtFOODIE-Seq2Kd-eQTL/) | Relate predicted $\Delta \mathrm{p}K_d$ to GTEx v10 fine-mapped eQTL effects and TF overexpression data. | `requirements.txt` (pip) |
+| [6. Seq2Kd–ClinVar](6-ivtFOODIE-Seq2Kd-ClinVar/) | Evaluate Seq2Kd coding and promoter variant predictions on ClinVar pathogenic vs. benign SNVs, alongside JASPAR, ProBound, ESM-2, and AlphaMissense. | `requirements.txt` (pip) |
 
 Each workflow directory contains its own `README.md` detailing required inputs, configuration keys, execution order, and output locations. Modules `5` and `6` also include `ARTICLE_FIGURES.md` mapping scripts directly to manuscript figures.
 
