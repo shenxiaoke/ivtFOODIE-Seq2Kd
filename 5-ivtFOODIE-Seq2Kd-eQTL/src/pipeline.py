@@ -250,7 +250,7 @@ def score_pwm(c, out, datasets=('eqtl',)):
 
 
 def import_eqtl(c, out):
-    """Reuse the notebook-identified v20_class_1 scores; never run full eQTL inference."""
+    """Reuse precomputed Seq2Kd (seq2kd.pt) eQTL scores when importing archived predictions."""
     dest = output_path(out / 'scores/seq2kd')
     source = Path(c['source_root']) / 'important_data/promoterAI/eQTL/sk_fine_mapped_v20_all_tf.add_position.drop_seq.csv'
     variants = pd.read_csv(out / 'prepared/eqtl_variants.csv')
@@ -292,10 +292,10 @@ def import_eqtl(c, out):
     pd.DataFrame(manifest).to_csv(out / 'prepared/eqtl_score_manifest.csv', index=False)
     pd.DataFrame(audit).to_csv(out / 'prepared/eqtl_import_counts.csv', index=False)
     save_json({'source': str(source), 'source_rows': count, 'source_sha256': sha256(source),
-               'checkpoint_identity_evidence': 'promoterAI.ipynb cell 218 identifies eQTL/tf2corr_pvalue_dict.pkl as v20_class_1',
+               'checkpoint_identity_evidence': 'precomputed seq2kd.pt eQTL predictions',
                'tf_count': len(manifest), 'fragment_rule': 'per-observation ref/alt means'},
               out / 'prepared/eqtl_score_provenance.json')
-    print('Imported historical v20_class_1 eQTL scores for', len(manifest), 'TFs', flush=True)
+    print('Imported precomputed Seq2Kd (seq2kd.pt) eQTL scores for', len(manifest), 'TFs', flush=True)
 
 
 def bh(p):

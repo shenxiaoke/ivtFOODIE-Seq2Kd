@@ -20,7 +20,7 @@ Examples:
   bash run_motif_centered_conversion_v4.sh \
       CTCF \
       0702-cAGM-ivtFoodie-829B4-0d1x-2min-PC_L3_Q1389W0626 \
-      /dshare/xielab/analysisdata/TFC/shenk/important_data/TFmotifs/jaspar/JASPAR_split_d50/CTCF.bed
+      /path/to/open_regions/peaks.bed
 
 Optional environment variables:
   PYTHON                Python executable; default: python
@@ -54,7 +54,7 @@ TFBS_BED=${3:-}
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 PYTHON=${PYTHON:-python}
 RATIO_DIR=${RATIO_DIR:-"${SCRIPT_DIR}/../02-merge-outputs/ratio"}
-MOTIF_DIR=${MOTIF_DIR:-/dshare/xielab/analysisdata/TFC/shenk/important_data/TFmotifs/jaspar/JASPAR_split_d50}
+MOTIF_DIR=${MOTIF_DIR:-/path/to/data
 OUTPUT_DIR=${OUTPUT_DIR:-"${SCRIPT_DIR}/motif_centered_conversion_results"}
 SPAN=${SPAN:-100}
 MIN_DEPTH=${MIN_DEPTH:-10}

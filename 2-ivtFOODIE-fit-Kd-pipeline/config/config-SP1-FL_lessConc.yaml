@@ -9,14 +9,14 @@ flank_size: 50
 motif_span: 100
 motif_pick_ratio: 0.1
 genomes:
-  human: /dshare/xielab/analysisdata/TFC/shenk/important_data/chrom/genome/GRCh38/genome.fa
-  mouse: /dshare/xielab/analysisdata/TFC/shenk/important_data/chrom/genome/Bismark_mm10/mm10.genome.fa
-  # mouse: /dshare/xielab/analysisdata/TFC/shenk/important_data/chrom/genome/Bismark_mm10/mm10.genome.chr10.fa
+  human: /path/to/GRCh38/genome.fa
+  mouse: /path/to/mm10/mm10.genome.fa
+  # mouse: /path/to/mm10/mm10.genome.chr10.fa
 open_regions:
-  GM: /dshare/xielab/analysisdata/TFC/xiec/prj/foodie/rsl/3307/open_region/GM_4w_n/d50.bed
-  K562: /dshare/xielab/analysisdata/TFC/xiec/prj/foodie/rsl/3C18/open_region/K562/K562_d20.bed
-  mESC: /dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/TF_wholeGenome_inVitro_binding/TF_wholeGenome_inVitro_binding_20240923_batchAdjust_new/results/Tox_motif/high_score_peaks.bed
-  CH12: /dshare/xielab/analysisdata/TFC/shenk/rawdata/20260114_WZ_ivtFOODIE_zhangXueFei-ssb-aid/02-merge-outputs/bedfiles/260107-ivt-CITLS24cell-829B4-0d1x-PC_L3_Q0778W0466/260107-ivt-CITLS24cell-829B4-0d1x-PC_L3_Q0778W0466/high_score_peaks.bed
+  GM: /path/to/open_regions/GM.bed
+  K562: /path/to/open_regions/K562.bed
+  mESC: /path/to/open_regions/peaks.bed
+  CH12: /path/to/open_regions/peaks.bed
 footprint_thresholds:
   top5_top10:
     seed: 0.95
@@ -47,11 +47,11 @@ tfs:
   SP1-FL_lessConc:
     species: human
     cell_line: GM
-    # pc_control: /dshare/xielab/analysisdata/TFC/wz/share/FOODIE/FOODIEin/20241223-SP1ti-highhighYY1/02-merge-outputs/ratio/241211-GMcell-829B4-0d2x-T0_L3_Q0060W0149/241211-GMcell-829B4-0d2x-T0_L3_Q0060W0149_sites.txt.gz
+    # pc_control: /path/to/mapping_outputs/ratio/PC_control_sites.txt.gz
     # 用低浓度作为PC，减少bias
-    pc_control: /dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/BANC_FOODIE/SP1_20241124/data/20241223-SP1ti-highhighYY1/02-merge-outputs/ratio/241211-GMcell-SP1B4-50nM_L6_Q0059W0149/241211-GMcell-SP1B4-50nM_L6_Q0059W0149_sites.txt.gz
+    pc_control: /path/to/mapping_outputs/ratio/241211-GMcell-SP1B4-50nM_L6_Q0059W0149/241211-GMcell-SP1B4-50nM_L6_Q0059W0149_sites.txt.gz
     sample_sheet: config/samples/SP1-FL_lessConc.tsv
-    sample_base_path: /dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/BANC_FOODIE/SP1_20241124/data/20241223-SP1ti-highhighYY1/02-merge-outputs/ratio
+    sample_base_path: /path/to/mapping_outputs/ratio
     sample_file_pattern: '{folder_name}/{folder_name}_sites.txt.gz'
     fitting_indices:
     - 0

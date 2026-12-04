@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=clinvar-mean-top100
-#SBATCH --partition=vip_gpu_01
+#SBATCH --partition=<GPU_PARTITION>
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:8
 #SBATCH --cpus-per-task=48

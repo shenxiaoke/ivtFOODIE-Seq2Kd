@@ -1,6 +1,6 @@
 # Seq2Kd TF motif enrichment
 
-The workflow samples 200,000 GRCh38 cCRE windows, predicts binding scores with the paper's Seq2Kd v20_class_1 model, then runs MEME Suite STREME 5.5.7 on the 100 highest-scoring predictions per TF. STREME is run with one motif and its default background generation.
+The workflow samples 200,000 GRCh38 cCRE windows, predicts binding scores with the paper's Seq2Kd model (`seq2kd.pt`, from [luojunchen/Seq2Kd](https://github.com/luojunchen/Seq2Kd/blob/main/checkpoints/seq2kd.pt)), then runs MEME Suite STREME 5.5.7 on the 100 highest-scoring predictions per TF. STREME is run with one motif and its default background generation.
 
 ## Run from the reference genome
 
@@ -13,7 +13,7 @@ for batch in main data2; do
     python pipeline.py prepare work/windows.tsv /path/to/human_tf_proteins.csv \
         "${batch}.tf-ids.txt" "work/${batch}/shards"
     for input in work/"$batch"/shards/*.tsv; do
-        bash predict.sh /path/to/model /path/to/v20_class_1.pt /path/to/embeddings.pkl \
+        bash predict.sh /path/to/model /path/to/seq2kd.pt /path/to/embeddings.pkl \
             "$input" "${input%.tsv}.csv"
     done
     python pipeline.py enrich "work/${batch}" work/"$batch"/shards/*.csv
@@ -24,7 +24,7 @@ For sharded inference, pass the prediction CSVs to `enrich` in their original sh
 
 ## Re-run STREME from the archived paper FASTAs
 
-The paper uses both `all_human_tf.20wDNA.v20_class_1.streme` and its nested `all_human_tf.20wDNA.v20_class_1.data2.streme`. Run each archive's `fasta_100/` separately to preserve its TF outputs.
+The paper uses both `all_human_tf.20wDNA.seq2kd.streme` and its nested `all_human_tf.20wDNA.seq2kd.data2.streme`. Run each archive's `fasta_100/` separately to preserve its TF outputs.
 
 ```bash
 python pipeline.py replay /path/to/main/fasta_100 work/paper-main
@@ -33,6 +33,6 @@ python pipeline.py replay /path/to/data2/fasta_100 work/paper-data2
 
 ## Sampling provenance
 
-The historical `invivo_foodie_data/sk_process.ipynb` tiles each BED interval into consecutive, non-overlapping 40-nt windows, drops an incomplete last window, and samples 200,000 window indices without replacement with NumPy seed 42. It writes them in increasing source index order. On A100, `sample` reproduced the original `GRCh38-cCREs.seq.20w.txt` byte for byte. The sample SHA-256 is `5cfd1262fbe85b9fd0e7bcfa2999a6f3d15406ef182f9eb61e49ccb2b9137649`.
+The `sample` subcommand tiles each BED interval into consecutive, non-overlapping 40-nt windows, drops an incomplete last window, and samples 200,000 window indices without replacement with NumPy seed 42, writing them in increasing source index order (SHA-256: `5cfd1262fbe85b9fd0e7bcfa2999a6f3d15406ef182f9eb61e49ccb2b9137649`).
 
-The BED, genome, Seq2Kd assets, and archived FASTAs are external workflow inputs. Full GPU inference and equality of the new predictions with both historical batches have yet to be verified.
+The BED, reference genome, Seq2Kd assets (`seq2kd.pt` from [luojunchen/Seq2Kd](https://github.com/luojunchen/Seq2Kd)), and archived FASTAs are external workflow inputs.

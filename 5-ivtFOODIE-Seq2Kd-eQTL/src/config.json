@@ -1,7 +1,7 @@
 {
   "source_root": "inputs",
   "model_dir": "inputs/Seq2Kd-model",
-  "checkpoint": "shenke_data/v20_class_1.pt",
+  "checkpoint": "checkpoints/seq2kd.pt",
   "model_config": "deepproteindna_gen_test4.yaml",
   "embeddings": "shenke_data_add/all_human_tf.junchen20250426.uniprot_seq_data.pkl",
   "proteins": "shenke_data_add/all_human_tf.junchen20250426.uniprot_seq_data.csv",

@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=clinvar-top100-worker
-#SBATCH --partition=vip_gpu_02
+#SBATCH --partition=<GPU_PARTITION>
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=6
 #SBATCH --time=24:00:00

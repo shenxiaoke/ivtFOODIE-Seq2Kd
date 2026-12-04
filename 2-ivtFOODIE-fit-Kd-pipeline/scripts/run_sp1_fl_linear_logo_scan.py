@@ -16,7 +16,7 @@ WORKFLOW_ROOT = ANALYSIS_ROOT / "ivtFOODIE_postprocess_codeRefactoring"
 RESULTS_DIR = ANALYSIS_ROOT / "results" / "SP1-FL"
 CONFIG_PATH = WORKFLOW_ROOT / "config" / "config-SP1-FL.yaml"
 LINEAR_LOGO_PATH = Path(
-    "/dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/BANC_FOODIE/260602_FOODIEin/"
+    "/path/to/data"
     "seq2FL-DBD_linearKd_model/logos/unfiltered/SP1/flank_corrected/FL_neglog10Kd/ols/linear_logo.tsv"
 )
 PLOT_SCRIPT = (
@@ -26,9 +26,9 @@ PLOT_SCRIPT = (
     / "visualization"
     / "motif_conversion_plot.py"
 )
-PLOT_PYTHON = Path("/share/home/shenk/local/anaconda3/envs/bismark/bin/python")
-BEDTOOLS = Path("/share/home/shenk/local/bedtools2.26.0/bedtools")
-FIMO = Path("/share/home/shenk/meme/bin/fimo")
+PLOT_PYTHON = Path("/path/to/conda/envs/bismark/bin/python")
+BEDTOOLS = Path("/path/to/local/resource")
+FIMO = Path("/path/to/local/resource")
 
 
 def parse_args():

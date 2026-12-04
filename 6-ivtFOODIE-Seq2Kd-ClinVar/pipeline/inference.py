@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FP32 v20_class_1, real sequence-specific ESM2 embeddings, paired invariant windows; durable queue."""
+"""FP32 Seq2Kd (seq2kd.pt), real sequence-specific ESM2 embeddings, paired invariant windows; durable queue."""
 import argparse,os,sys,json,time,types,fcntl,socket,collections
 from pathlib import Path
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
@@ -18,7 +18,7 @@ class Engine:
   self.acids='-XACDEFGHIKLMNPQRSTVWY';self.batch=batch
   cfg=YAML(typ='safe').load(MODEL/'deepproteindna_gen_test4.yaml')
   self.model=DeepProteinDNA_BERT(**cfg['model'],embeddings_path=None)
-  state=torch.load(MODEL/'shenke_data/v20_class_1.pt',map_location='cpu',weights_only=False)
+  state=torch.load(MODEL/'checkpoints/seq2kd.pt',map_location='cpu',weights_only=False)
   state={k.removeprefix('module.'):v for k,v in state.items()};self.model.load_state_dict(state,strict=True)
   self.model.cuda().eval();self.esm=None;self.alphabet=None;self.converter=None;self.embcache=collections.OrderedDict();self.scorecache=collections.OrderedDict()
   self.embedding_dir=RUN/'embeddings';self.embedding_dir.mkdir(exist_ok=True)

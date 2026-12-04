@@ -22,7 +22,7 @@ PARTITION=""
 MAX_JOBS=100
 LATENCY_WAIT=60
 NON_INTERACTIVE=false
-CONDA_ENV_PREFIX="/share/home/shenk/local/anaconda3/envs/bismark"
+CONDA_ENV_PREFIX="/path/to/conda/envs/bismark"
 # 兼容旧调用；若显式指定，只接受 bismark 环境中的 Snakemake。
 : "${SNAKEMAKE_BIN:=}"
 

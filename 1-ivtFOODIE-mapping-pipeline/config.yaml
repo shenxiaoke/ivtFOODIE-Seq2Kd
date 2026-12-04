@@ -3,30 +3,30 @@
 # Basic settings
 species: mouse           # Species: human, mouse, fly
 n_parts: 32             # Number of FASTQ splits
-base_dir: "/dshare/xielab/analysisdata/TFC/shenk/rawdata/20260121_SK_plasmid_deaminase/ivtFOODIE_map"          # Output root (absolute path)
-raw_data_source: "/dshare/xielab/analysisdata/TFC/shenk/rawdata/20260121_SK_plasmid_deaminase/ivtFOODIE_map/data"  # Directory of downloaded fastq.gz files
+base_dir: "/path/to/data"          # Output root (absolute path)
+raw_data_source: "/path/to/data"  # Directory of downloaded fastq.gz files
 
 # Tool and script paths
 paths:
-  scripts: "/share/home/shenk/analysis/pipeline-example/scripts"
-  bismark_env: "/share/home/shenk/local/anaconda3/envs/bismark/bin"
-  methyl_extract: "/dshare/home/zhangz/Devel/foodie-routine/methyl_extract_XCX-test.new.py"
-  sort_tmp: "/dshare/xielab/analysisdata/TFC/shenk/sort.tmp"
-  ucsc_tools: "/share/home/shenk/local/UCSC_tools"
-  sample_rename_script: "/share/home/shenk/analysis/pipeline-example/pipeline-big-efficient_wo_st_ed-deduplication_codeRefactoring/Sample_rename.new.sh"  # Absolute path to sample rename script
+  scripts: "/path/to/1-ivtFOODIE-mapping-pipeline/Sample_rename.new.sh"
+  bismark_env: "/path/to/conda/envs/bismark/bin"
+  methyl_extract: "/path/to/methyl_extract.py"
+  sort_tmp: "/path/to/data"
+  ucsc_tools: "/path/to/UCSC_tools"
+  sample_rename_script: "/path/to/1-ivtFOODIE-mapping-pipeline/Sample_rename.new.sh"  # Absolute path to sample rename script
 
 # Reference genomes for Bismark
 genomes:
-  human: /gshare/xielab/jianfc/genome/GRCh38
-  mouse: /share/home/baiyl/basic/database/mouse/mm10/Index/Bismark_mm10
-  fly: /gshare/xielab/jianfc/genome/Drosophila_dm6
-  lambda: /gshare/xielab/jianfc/genome/lambda_DNA
+  human: /path/to/genome/GRCh38
+  mouse: /path/to/Bismark_mm10
+  fly: /path/to/genome/Drosophila_dm6
+  lambda: /path/to/genome/lambda_DNA
 
 # Chromosome sizes (for coverage, peaks, etc.)
 chromsizes:
-  human: /gshare/xielab/jianfc/reference/human/hg38.chrom.sizes
-  mouse: /gshare/xielab/jianfc/reference/mouse/mm10.chrom.sizes
-  fly: /gshare/xielab/jianfc/genome/Drosophila_dm6/dm6.chrom.sizes
+  human: /path/to/reference/hg38.chrom.sizes
+  mouse: /path/to/reference/mm10.chrom.sizes
+  fly: /path/to/reference/dm6.chrom.sizes
 
 # MACS2 effective genome size
 gsize:

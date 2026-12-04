@@ -3,7 +3,7 @@
 ## GTEx top 5%
 
 1. Download `GTEx_v10_SuSiE_eQTL.tar` and `GTEx_Analysis_v10_eQTL.tar` under GTEx Analysis V10 in the [GTEx Portal](https://gtexportal.org/home/datasets/). Run `bash src/download_gtex.sh inputs/gtex-v10 SUSIE_ARCHIVE PAIRS_ARCHIVE` with the downloaded paths or their HTTPS download URLs.
-2. Configure the hg38 FASTA and its existing index, the Seq2Kd v20_class_1 model source/config/checkpoint, human TF proteins and ESM embeddings. The keys in `src/config.json` show the required names. Set absolute paths or run the Python commands from this directory. The eQTL PWM comparison uses the paper's H14CORE primary matrices and the UniProt-to-gene metadata at `source_root/important_data/promoterAI/human_tf_add_GO_term.tsv`. Set the R environment with the article's `org.Hs.eg.db` snapshot.
+2. Configure the hg38 FASTA and its existing index, the Seq2Kd model source, config, and `seq2kd.pt` checkpoint (from [luojunchen/Seq2Kd](https://github.com/luojunchen/Seq2Kd/blob/main/checkpoints/seq2kd.pt)), human TF proteins and ESM embeddings. The keys in `src/config.json` show the required names. Set absolute paths or run the Python commands from this directory. The eQTL PWM comparison uses the paper's H14CORE primary matrices and the UniProt-to-gene metadata at `source_root/important_data/promoterAI/human_tf_add_GO_term.tsv`. Set the R environment with the article's `org.Hs.eg.db` snapshot.
 3. Run the GTEx workflow with the Python environment for Seq2Kd (CUDA, PyTorch, ruamel.yaml, numpy, pandas, scipy, pysam, pyarrow and matplotlib).
 
 ```bash

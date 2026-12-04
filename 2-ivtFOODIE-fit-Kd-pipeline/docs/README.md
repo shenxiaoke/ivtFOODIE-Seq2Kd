@@ -77,7 +77,7 @@ To run only through a particular stage, append one of these targets to the Snake
 | `all_integrated` | Sample integration |
 | `all_kd` | Kd fitting |
 
-For Slurm, use [`submit_snakemake.sh`](../submit_snakemake.sh) for a single configuration or [`submit_all_configs.sh`](../submit_all_configs.sh) for multiple configurations. The submission wrapper expects the xielab `bismark` Conda environment. Review the environment path and the configuration's cluster settings before using it on another cluster.
+For Slurm, use [`submit_snakemake.sh`](../submit_snakemake.sh) for a single configuration or [`submit_all_configs.sh`](../submit_all_configs.sh) for multiple configurations. The submission wrapper expects a `bismark` Conda environment. Review the environment path and the configuration's cluster settings before using it on another cluster.
 
 ## Full workflow outputs
 

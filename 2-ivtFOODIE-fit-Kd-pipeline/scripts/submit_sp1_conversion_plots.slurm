@@ -5,17 +5,17 @@
 #SBATCH --mem=16G
 #SBATCH --time=2-00:00:00
 #SBATCH --array=0-4%2
-#SBATCH --output=/dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/BANC_FOODIE/260602_FOODIEin/20260530_WZ_FOODIEin_SP1-MLX-YY1-dbd/results/logs/slurm/sp1_conv_plots_%A_%a.out
-#SBATCH --error=/dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/BANC_FOODIE/260602_FOODIEin/20260530_WZ_FOODIEin_SP1-MLX-YY1-dbd/results/logs/slurm/sp1_conv_plots_%A_%a.err
+#SBATCH --output=/path/to/data
+#SBATCH --error=/path/to/data
 
 set -euo pipefail
 
-ROOT=/dshare/xielab/analysisdata/TFC/shenk/analysis/WZ/BANC_FOODIE/260602_FOODIEin
+ROOT=/path/to/data
 SCRIPT=$ROOT/20260530_WZ_FOODIEin_SP1-MLX-YY1-dbd/ivtFOODIE_postprocess_codeRefactoring/scripts/run_sp1_fl_linear_logo_scan.py
-PY=/share/home/shenk/local/anaconda3/envs/bismark/bin/python
+PY=/path/to/conda/envs/bismark/bin/python
 FL_LOGO=$ROOT/seq2FL-DBD_linearKd_model/logos/unfiltered/SP1/flank_corrected/FL_neglog10Kd/ols/linear_logo.tsv
 DBD_LOGO=$ROOT/seq2FL-DBD_linearKd_model/logos/unfiltered/SP1/flank_corrected/DBD_neglog10Kd/ols/coef_logo_zero_sum.tsv
-JASPAR_BED=/dshare/xielab/analysisdata/TFC/shenk/important_data/TFmotifs/jaspar/JASPAR_split_d50/SP1.bed
+JASPAR_BED=/path/to/open_regions/peaks.bed
 
 cd "$ROOT"
 

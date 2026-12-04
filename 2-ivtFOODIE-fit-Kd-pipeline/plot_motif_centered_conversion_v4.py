@@ -56,7 +56,7 @@ SCRIPT_VERSION = "2026-07-13-v4-output-tag"
 
 
 DEFAULT_MOTIF_DIR = Path(
-    "/dshare/xielab/analysisdata/TFC/shenk/important_data/TFmotifs/"
+    "/path/to/data"
     "jaspar/JASPAR_split_d50"
 )
 
