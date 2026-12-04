@@ -1,5 +1,13 @@
 # Seq2Kd association with GTEx eQTL
 
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+GO enrichment (`src/export_go.R`) additionally requires R with Bioconductor package `org.Hs.eg.db`.
+
 ## GTEx top 5%
 
 1. Download `GTEx_v10_SuSiE_eQTL.tar` and `GTEx_Analysis_v10_eQTL.tar` under GTEx Analysis V10 in the [GTEx Portal](https://gtexportal.org/home/datasets/). Run `bash src/download_gtex.sh inputs/gtex-v10 SUSIE_ARCHIVE PAIRS_ARCHIVE` with the downloaded paths or their HTTPS download URLs.
@@ -20,3 +28,9 @@ The original article's historical prediction has a different run lineage. The `-
 - **MPRA:** run with `--datasets mpra --output results/mpra`. Set the MPRA assay table and indexed hg19 reference. The preparation stage removes identical assay records, averages within cells, then gives each cell equal weight in the aggregate. The seeded 10,000-SNV sampling record and sequence QC are written with the prepared inputs.
 - **Joint article figure:** use `--datasets eqtl mpra --threshold-sensitivity --output results/eqtl-mpra`. The `go_enrichment_all_p` figure compares the two data sources and the two scoring methods across the four thresholds.
 - **TF overexpression:** follow [the overexpression analysis](overexpression/README.md) for the exploratory reference-set enrichment and GO overlap figures.
+
+## Testing
+
+```bash
+pytest src/test_pipeline.py
+```

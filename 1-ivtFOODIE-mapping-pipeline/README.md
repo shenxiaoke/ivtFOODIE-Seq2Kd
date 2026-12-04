@@ -1,7 +1,14 @@
-# Pipeline user guide
+# ivtFOODIE Mapping Pipeline
 
 ## Overview
 Snakemake workflow for ivtFOODIE sequencing data processing.
+
+## Installation
+
+```bash
+conda env create -f environment.yml
+conda activate bismark
+```
 
 ## Quick start
 

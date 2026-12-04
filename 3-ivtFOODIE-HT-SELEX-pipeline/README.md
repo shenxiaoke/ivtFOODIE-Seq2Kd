@@ -7,21 +7,6 @@ Seq2Kd-ready sequence-level table.
 
 This is a TF-DNA binding workflow, not an aptamer-selection workflow.
 
-## Additional batch: 20260920 B3 (14 uncharacterized TFs)
-
-A second delivery of fourteen four-cycle TFs is configured independently, so the
-original NR4A3/NKX2-6 run and the earlier eight-TF batch are left untouched:
-
-- Config: `config.more_16_uncharacterized_TFs_more.yaml`
-- Input: `data_more_16_uncharacterized_TFs_more/` (14 TFs)
-- Results/logs: `results_more_16_uncharacterized_TFs_more/`,
-  `logs_more_16_uncharacterized_TFs_more/`
-- TFs: CENPBD1P, DUX3, FOXD4L1, GTF2I, HMGN3, KMT4, MTERF2, MTERF3, PIN1,
-  RHOXF2B, STAB2, TAL2, TBPL2, YBX3
-- `motif.sample_seed` is `20260920`.
-
-Select the batch with `--configfile config.more_16_uncharacterized_TFs_more.yaml` when invoking Snakemake. The other bundled YAML files can be selected the same way.
-
 ## Dataset-specific interpretation
 
 - `cycle1` has undergone the first selection and is **not** round zero.
